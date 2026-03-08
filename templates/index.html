@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black"/>
+<meta name="theme-color" content="#060d18"/>
+<title>Kinetic AI · OOH Pakistan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#060d18;--surf:#0b1525;--card:#101e30;--card2:#132030;
+  --border:#1a2e45;--border2:#213a56;--accent:#e63946;--acc-glow:rgba(230,57,70,.25);
+  --amber:#f4a261;--teal:#2ec4b6;--text:#cddcee;--text2:#7a9ab8;--text3:#3d5f7f;
+  --mono:'JetBrains Mono',monospace;--sans:'Outfit',sans-serif;
+  --sidebar:270px;--hdr:54px;--safe-b:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;max-height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* HEADER */
+.hdr{height:var(--hdr);background:var(--surf);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 14px;gap:10px;position:relative;z-index:100;flex-shrink:0}
+.hdr-logo{width:34px;height:34px;border-radius:9px;flex-shrink:0;background:linear-gradient(135deg,var(--accent),#c1121f);display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 3px 12px var(--acc-glow)}
+.hdr-brand{flex:1;min-width:0}
+.hdr-brand .name{font-size:14px;font-weight:700;color:#fff;letter-spacing:-.2px}
+.hdr-brand .sub{font-size:9.5px;color:var(--text3);letter-spacing:.8px;text-transform:uppercase;margin-top:1px}
+.hdr-pills{display:flex;gap:5px;align-items:center}
+.pill{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:3px 9px;font-size:10px;font-family:var(--mono);color:var(--text3);white-space:nowrap}
+.pill b{color:var(--amber)}
+.live{width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0;box-shadow:0 0 6px var(--teal);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+.menu-btn{display:none;background:none;border:none;color:var(--text2);font-size:19px;cursor:pointer;padding:6px;line-height:1}
+
+/* LAYOUT */
+.layout{display:flex;flex:1;min-height:0;overflow:hidden;height:calc(100vh - var(--hdr))}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar);min-width:var(--sidebar);background:var(--surf);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;transition:transform .28s cubic-bezier(.4,0,.2,1)}
+.sb-scroll{flex:1;overflow-y:auto;padding:14px 11px;display:flex;flex-direction:column;gap:22px}
+.sb-scroll::-webkit-scrollbar{width:0}
+.sb-lbl{font-size:9px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--text3);margin-bottom:9px;padding-left:2px}
+.hist-list{display:flex;flex-direction:column;gap:3px}
+.hi{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:9px;cursor:pointer;border:1px solid transparent;transition:all .15s;font-size:12px;color:var(--text2);min-width:0}
+.hi:hover,.hi.cur{background:var(--card2);border-color:var(--border2);color:var(--text)}
+.hi-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.hi-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hi-del{color:var(--text3);font-size:13px;padding:0 2px;cursor:pointer;flex-shrink:0;line-height:1;transition:color .15s}
+.hi-del:hover{color:var(--accent)}
+.hfoot{display:flex;gap:5px;margin-top:7px}
+.hfb{flex:1;background:var(--card);border:1px solid var(--border);color:var(--text2);border-radius:8px;padding:7px 4px;font-size:11px;font-family:var(--sans);cursor:pointer;text-align:center;transition:all .15s}
+.hfb:hover{background:var(--card2);color:var(--text)}
+.hfb.danger:hover{background:#300a0c;color:#ff6b6b;border-color:var(--accent)}
+.qbtn{display:flex;align-items:center;gap:9px;width:100%;background:var(--card);border:1px solid var(--border);color:var(--text2);padding:9px 11px;border-radius:10px;cursor:pointer;font-size:12px;font-family:var(--sans);text-align:left;transition:all .18s;margin-bottom:4px;line-height:1.4}
+.qbtn:hover{background:var(--card2);border-color:var(--border2);color:var(--text);transform:translateX(2px)}
+.qi{font-size:15px;flex-shrink:0}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.cbtn{background:var(--card);border:1px solid var(--border);color:var(--text2);padding:7px;border-radius:8px;cursor:pointer;font-size:11.5px;font-family:var(--sans);text-align:center;transition:all .15s}
+.cbtn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cr{display:flex;gap:6px}
+.cr input{flex:1;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:9px 11px;font-size:13px;font-family:var(--sans);outline:none;min-width:0;transition:border-color .15s}
+.cr input:focus{border-color:var(--accent)}
+.cr input::placeholder{color:var(--text3)}
+.cr button{background:var(--accent);border:none;color:#fff;border-radius:9px;padding:9px 15px;cursor:pointer;font-size:13px;font-weight:600;font-family:var(--sans);transition:background .15s;white-space:nowrap}
+.cr button:hover{background:#c1121f}
+
+/* CHAT */
+.chat-area{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden;height:100%}
+#msgs{flex:1;overflow-y:auto;overflow-x:hidden;padding:18px 16px 10px;display:flex;flex-direction:column;gap:14px;min-height:0;}
+
+/* Welcome */
+.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;gap:14px;text-align:center;padding:20px 10px}
+.w-icon{font-size:52px;animation:float 3.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.welcome h2{font-size:21px;font-weight:700;color:#fff;letter-spacing:-.4px}
+.welcome p{font-size:13px;color:var(--text2);max-width:340px;line-height:1.7}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:500px;margin-top:6px}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:14px;cursor:pointer;text-align:left;transition:all .2s;color:var(--text2);font-size:12px;line-height:1.5}
+.sc:hover{border-color:var(--accent);color:var(--text);background:var(--card2);transform:translateY(-2px)}
+.sc-i{font-size:22px;display:block;margin-bottom:7px}
+
+/* Messages */
+.msg{display:flex;gap:8px;max-width:100%;animation:msgIn .2s ease-out}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg.user{flex-direction:row-reverse;align-self:flex-end}
+.msg.ai{align-self:flex-start}
+.av{width:30px;height:30px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:1px}
+.msg.ai .av{background:linear-gradient(135deg,var(--accent),#c1121f);box-shadow:0 2px 8px var(--acc-glow)}
+.msg.user .av{background:var(--card);border:1px solid var(--border);font-size:12px;color:var(--text2)}
+.bub{padding:11px 15px;border-radius:16px;font-size:13.5px;line-height:1.7;max-width:min(680px,calc(100vw - 110px));word-break:break-word;overflow-wrap:break-word}
+.msg.ai .bub{background:var(--card);border:1px solid var(--border);border-top-left-radius:3px}
+.msg.user .bub{background:var(--accent);color:#fff;border-top-right-radius:3px}
+.bub p{margin-bottom:5px}
+.bub p:last-child{margin-bottom:0}
+.bub strong{color:var(--amber);font-weight:600}
+.msg.user .bub strong{color:#fff;font-weight:700}
+.bub em{color:var(--text2);font-style:italic}
+.bub code{background:rgba(46,196,182,.1);padding:1px 6px;border-radius:5px;font-family:var(--mono);font-size:11.5px;color:var(--teal)}
+.b-in{padding:3px 0 3px 13px;border-left:2px solid var(--accent);margin:3px 0;color:var(--text2);font-size:13px}
+.b-li{padding:2px 0;margin:2px 0;color:var(--text2);display:flex;gap:7px;align-items:flex-start;font-size:13px}
+.b-li::before{content:"›";color:var(--accent);flex-shrink:0;font-weight:700}
+.acard{background:var(--bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:11px;padding:11px 13px;margin:5px 0;overflow:hidden}
+.acard-hd{font-weight:600;color:var(--amber);font-size:13px;margin-bottom:5px}
+.acard-bd{font-size:12px;color:var(--text2);line-height:1.9;word-break:break-word}
+.bav{display:inline-flex;align-items:center;gap:4px;background:rgba(46,196,182,.12);color:#4dd9c8;border:1px solid rgba(46,196,182,.3);border-radius:20px;padding:2px 9px;font-size:11px;font-weight:600}
+.bna{display:inline-flex;align-items:center;gap:4px;background:rgba(230,57,70,.12);color:#ff7b86;border:1px solid rgba(230,57,70,.3);border-radius:20px;padding:2px 9px;font-size:11px;font-weight:600}
+.pkr{color:#4dd9c8;font-weight:700;font-family:var(--mono);font-size:12px}
+.ccard{background:var(--bg);border:1px solid rgba(244,162,97,.3);border-left:3px solid var(--amber);border-radius:13px;padding:15px 16px;margin:5px 0}
+.cc-lbl{font-size:9px;text-transform:uppercase;letter-spacing:1.8px;color:var(--amber);font-weight:700;margin-bottom:11px}
+.cc-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.c-yes{background:var(--teal);color:#fff;border:none;padding:10px 22px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600;font-family:var(--sans);transition:all .15s}
+.c-yes:hover{background:#259e93;transform:scale(1.02)}
+.c-yes:disabled{background:var(--text3);cursor:default;transform:none;opacity:.6}
+.c-no{background:var(--card);color:var(--text2);border:1px solid var(--border);padding:10px 22px;border-radius:9px;cursor:pointer;font-size:13px;font-family:var(--sans);transition:all .15s}
+.c-no:hover{background:var(--card2);color:var(--text)}
+.c-no:disabled{opacity:.4;cursor:default}
+.msg-ts{font-size:10px;color:var(--text3);margin-top:3px;font-family:var(--mono)}
+.msg.user .msg-ts{text-align:right}
+
+/* Typing */
+.tdots{display:flex;align-items:center;gap:4px;padding:4px 2px}
+.td{width:7px;height:7px;background:var(--text3);border-radius:50%;animation:tdot 1.2s ease-in-out infinite}
+.td:nth-child(2){animation-delay:.15s}.td:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,70%,100%{transform:scale(.6);opacity:.3}35%{transform:scale(1.1);opacity:1}}
+
+/* INPUT */
+.inp-wrap{padding:10px 12px calc(10px + var(--safe-b));background:var(--surf);border-top:1px solid var(--border);flex-shrink:0}
+.inp-box{display:flex;align-items:flex-end;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:15px;padding:8px 8px 8px 15px;transition:border-color .18s}
+.inp-box:focus-within{border-color:var(--border2);box-shadow:0 0 0 2px rgba(46,196,182,.08)}
+#inp{flex:1;background:none;border:none;color:var(--text);font-size:14px;font-family:var(--sans);resize:none;max-height:110px;line-height:1.55;outline:none;padding:3px 0}
+#inp::placeholder{color:var(--text3)}
+.sbtn{width:38px;height:38px;border-radius:10px;background:var(--accent);border:none;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;box-shadow:0 2px 8px var(--acc-glow)}
+.sbtn:hover{background:#c1121f;transform:scale(1.06)}
+.sbtn:disabled{background:var(--text3);cursor:default;transform:none;box-shadow:none}
+.inp-hint{font-size:10px;color:var(--text3);text-align:center;margin-top:5px}
+
+/* OVERLAY + TOAST */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:150;backdrop-filter:blur(3px)}
+.ov.on{display:block}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(16px);opacity:0;background:var(--card2);border:1px solid var(--border2);color:var(--text);border-radius:12px;padding:10px 20px;font-size:13px;pointer-events:none;z-index:999;transition:all .28s;white-space:nowrap;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* MOBILE */
+@media(max-width:768px){
+  .menu-btn{display:block}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:200;transform:translateX(-102%);box-shadow:6px 0 32px rgba(0,0,0,.6)}
+  .sidebar.on{transform:translateX(0)}
+  .hdr-pills .pill{display:none}
+  .hdr-pills .live{display:block}
+  .bub{max-width:calc(100vw - 72px)}
+  .sgrid{grid-template-columns:1fr}
+  #msgs{padding:14px 12px 8px}
+}
+@media(max-width:400px){
+  .bub{font-size:13px;padding:10px 13px}
+  .welcome h2{font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+<div class="ov" id="ov" onclick="closeSb()"></div>
+
+<header class="hdr">
+  <button class="menu-btn" onclick="toggleSb()">☰</button>
+  <div class="hdr-logo">📊</div>
+  <div class="hdr-brand">
+    <div class="name">Kinetic AI</div>
+    <div class="sub">OOH Intelligence · Pakistan</div>
+  </div>
+  <div class="hdr-pills">
+    <div class="pill" id="pA">Assets: <b>—</b></div>
+    <div class="pill" id="pC">Cities: <b>—</b></div>
+    <div class="pill" id="pCl">Client: <b>—</b></div>
+    <div class="live" title="Live data"></div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sb">
+    <div class="sb-scroll">
+
+      <section>
+        <div class="sb-lbl">💬 Conversations</div>
+        <div class="hist-list" id="histList"></div>
+        <div class="hfoot" id="hfoot" style="display:none">
+          <button class="hfb" onclick="newChat()">＋ New</button>
+          <button class="hfb danger" onclick="clearAll()">🗑 Clear all</button>
+        </div>
+      </section>
+
+      <section>
+        <div class="sb-lbl">⚡ Quick Actions</div>
+        <button class="qbtn" onclick="sq('Show premium available Large assets in Karachi with recommended prices')"><span class="qi">🏙️</span>Karachi Premium Assets</button>
+        <button class="qbtn" onclick="sq('Show top available Large assets in Lahore with prices')"><span class="qi">🌟</span>Lahore Top Assets</button>
+        <button class="qbtn" onclick="sq('Plan a Dove campaign in Karachi and Lahore under 20 million. Large and Medium, Static only, SEC A')"><span class="qi">📋</span>Plan Dove Campaign</button>
+        <button class="qbtn" onclick="sq('Which cities have the highest occupancy and demand in Pakistan?')"><span class="qi">📈</span>City Demand Overview</button>
+        <button class="qbtn" onclick="sq('Show all available Digital assets in Karachi with prices')"><span class="qi">📺</span>Digital Assets Only</button>
+        <button class="qbtn" onclick="sq('Which vendors can negotiate on rates? Show occupancy and stance')"><span class="qi">🤝</span>Vendor Negotiation</button>
+        <button class="qbtn" onclick="sq('Show available SEC A Large assets across Pakistan')"><span class="qi">🏆</span>SEC A Premium Assets</button>
+        <button class="qbtn" onclick="sq('Compare available inventory and demand in Karachi vs Lahore')"><span class="qi">⚖️</span>Compare Cities</button>
+      </section>
+
+      <section>
+        <div class="sb-lbl">🗺️ Browse by City</div>
+        <div class="cgrid">
+          <button class="cbtn" onclick="sq('Show available assets in Karachi')">Karachi</button>
+          <button class="cbtn" onclick="sq('Show available assets in Lahore')">Lahore</button>
+          <button class="cbtn" onclick="sq('Show available assets in Islamabad')">Islamabad</button>
+          <button class="cbtn" onclick="sq('Show available assets in Rawalpindi')">Rawalpindi</button>
+          <button class="cbtn" onclick="sq('Show available assets in Multan')">Multan</button>
+          <button class="cbtn" onclick="sq('Show available assets in Faisalabad')">Faisalabad</button>
+          <button class="cbtn" onclick="sq('Show available assets in Peshawar')">Peshawar</button>
+          <button class="cbtn" onclick="sq('Show available assets in Quetta')">Quetta</button>
+        </div>
+      </section>
+
+      <section>
+        <div class="sb-lbl">🔎 Asset ID Checker</div>
+        <div class="cr">
+          <input id="ain" type="number" inputmode="numeric" placeholder="e.g. 72808"
+                 onkeydown="if(event.key==='Enter')chkAsset()"/>
+          <button onclick="chkAsset()">Check</button>
+        </div>
+      </section>
+
+    </div>
+  </nav>
+
+  <div class="chat-area">
+    <div id="msgs"></div>
+    <div class="inp-wrap">
+      <div class="inp-box">
+        <textarea id="inp" rows="1"
+          placeholder="Ask about availability, pricing, or plan a campaign…"
+          onkeydown="hKey(event)" oninput="grow(this)"></textarea>
+        <button class="sbtn" id="sbtn" onclick="doSend()" title="Send">➤</button>
+      </div>
+      <div class="inp-hint">Enter to send &nbsp;·&nbsp; Shift+Enter for new line</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SK='kinetic_v3';const MAX_C=25;const MAX_M=60;
+let chats=[],curId=null,busy=false;
+
+function save(){try{localStorage.setItem(SK,JSON.stringify(chats));}catch(e){}}
+function load(){try{const d=localStorage.getItem(SK);if(d)chats=JSON.parse(d);}catch(e){chats=[];}}
+
+function cur(){return chats.find(c=>c.id===curId)||null;}
+function curSess(){return cur()?.sess||{};}
+function apiHist(){return(cur()?.msgs||[]).slice(-14).map(m=>({role:m.r==='ai'?'assistant':'user',content:m.t}));}
+
+function newChat(close=true){
+  const id='c'+Date.now();
+  chats.unshift({id,title:'New Chat',msgs:[],sess:{}});
+  if(chats.length>MAX_C)chats=chats.slice(0,MAX_C);
+  curId=id;save();renderMsgs();renderHist();
+  if(close)closeSb();
+  document.getElementById('inp').focus();
+}
+
+function swChat(id){curId=id;renderMsgs();renderHist();closeSb();}
+
+function delChat(id,e){
+  e.stopPropagation();
+  chats=chats.filter(c=>c.id!==id);
+  if(curId===id)curId=chats[0]?.id||null;
+  save();renderMsgs();renderHist();
+}
+
+function clearAll(){
+  if(!confirm('Delete all conversations?'))return;
+  chats=[];curId=null;save();renderMsgs();renderHist();toast('All conversations cleared');
+}
+
+function renderHist(){
+  const el=document.getElementById('histList');
+  const ft=document.getElementById('hfoot');
+  el.innerHTML='';
+  if(!chats.length){ft.style.display='none';return;}
+  ft.style.display='flex';
+  chats.forEach(c=>{
+    const d=document.createElement('div');
+    d.className='hi'+(c.id===curId?' cur':'');
+    d.onclick=()=>swChat(c.id);
+    d.innerHTML=`<div class="hi-dot"></div><span class="hi-title">${esc(c.title)}</span><span class="hi-del" onclick="delChat('${c.id}',event)">✕</span>`;
+    el.appendChild(d);
+  });
+}
+
+function renderMsgs(){
+  const w=document.getElementById('msgs');w.innerHTML='';
+  const c=cur();
+  if(!c||!c.msgs.length){showWelcome();return;}
+  c.msgs.forEach(m=>addBub(m.r,m.t,m.ts,false));
+  scrollBot();
+}
+
+function showWelcome(){
+  document.getElementById('msgs').innerHTML=`<div class="welcome">
+    <div class="w-icon">🎯</div>
+    <h2>Kinetic OOH Planning AI</h2>
+    <p>Intelligent media planning for Pakistan. Ask about availability, pricing, campaign budgets, or vendor intelligence.</p>
+    <div class="sgrid">
+      <div class="sc" onclick="sq('Check asset 72808 availability and recommended price for Unilever')"><span class="sc-i">🔍</span>Asset availability &amp; pricing</div>
+      <div class="sc" onclick="sq('Plan a Sunsilk campaign in Karachi and Lahore under 15 million, Large and Medium, Static, SEC A')"><span class="sc-i">📋</span>Budget-constrained campaign</div>
+      <div class="sc" onclick="sq('Show premium available Large assets in Karachi with prices')"><span class="sc-i">🏙️</span>Browse city inventory</div>
+      <div class="sc" onclick="sq('Which cities have highest demand and available inventory?')"><span class="sc-i">📊</span>Market demand overview</div>
+    </div>
+  </div>`;
+}
+
+function scrollBot(){
+  const w=document.getElementById('msgs');
+  requestAnimationFrame(()=>{
+    w.scrollTop=w.scrollHeight;
+    // Second attempt after paint to catch dynamic content resize
+    setTimeout(()=>{ w.scrollTop=w.scrollHeight; }, 80);
+  });
+}
+function addBub(role,text,ts,scroll=true){
+  document.querySelector('.welcome')?.remove();
+  const w=document.getElementById('msgs');
+  const row=document.createElement('div');row.className=`msg ${role}`;
+  const av=document.createElement('div');av.className='av';
+  av.textContent=role==='ai'?'🤖':'👤';
+  const right=document.createElement('div');
+  const bub=document.createElement('div');bub.className='bub';
+  bub.innerHTML=role==='ai'?fmt(text):esc(text);
+  const tsel=document.createElement('div');tsel.className='msg-ts';tsel.textContent=ts||'';
+  right.appendChild(bub);right.appendChild(tsel);
+  row.appendChild(av);row.appendChild(right);w.appendChild(row);
+  if(scroll) scrollBot();
+}
+
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function isConf(t){return t.includes('Is this the asset')&&(t.includes('Reply')||t.includes('Reply **Yes**'));}
+function md(t){
+  t=t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+  t=t.replace(/_(.*?)_/g,'<em>$1</em>');
+  t=t.replace(/`(.*?)`/g,'<code>$1</code>');
+  return t;
+}
+function patchPkr(t){return t.replace(/(PKR[\s\u00a0][\d,]+)/g,'<span class="pkr">$1</span>');}
+function patchBadges(t){
+  t=t.replace(/✅\s*Available\s*[Nn]ow/g,'<span class="bav">✅ Available</span>');
+  t=t.replace(/✅\s*Available Now/g,'<span class="bav">✅ Available</span>');
+  t=t.replace(/🔴\s*Not Available[^<\n]*/g,m=>`<span class="bna">${m}</span>`);
+  return t;
+}
+
+function fmt(raw){
+  const isC=isConf(raw);
+  const lines=raw.split('\n');
+  let html='',inP=false;
+  const fp=()=>{if(inP){html+='</p>';inP=false;}};
+  for(let line of lines){
+    const t=line.trim();
+    if(!t){fp();continue;}
+    if(t.startsWith('#### ')){fp();html+=`<p style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin:10px 0 3px">${md(t.slice(5))}</p>`;continue;}
+    if(t.startsWith('### ')){fp();html+=`<p style="font-size:14px;font-weight:700;color:var(--amber);margin:10px 0 4px">${md(t.slice(4))}</p>`;continue;}
+    if(t.startsWith('## ')){fp();html+=`<p style="font-size:13px;font-weight:600;color:#90bcd4;margin:8px 0 3px">${md(t.slice(3))}</p>`;continue;}
+    if(/^\[(\d{4,6})\]/.test(t)){
+      fp();
+      const parts=t.split('|').map(s=>s.trim());
+      const dets=parts.slice(1).map(d=>{d=patchBadges(patchPkr(md(d)));return d;}).join(' &nbsp;·&nbsp; ');
+      html+=`<div class="acard"><div class="acard-hd">${md(parts[0])}</div><div class="acard-bd">${dets}</div></div>`;
+      continue;
+    }
+    if(t.startsWith('↳')||t.startsWith('  ↳')){fp();html+=`<div class="b-in">${patchPkr(md(t))}</div>`;continue;}
+    if(/^[-•*]\s/.test(t)){fp();html+=`<div class="b-li">${md(t.replace(/^[-•*]\s+/,''))}</div>`;continue;}
+    if(/^\d+\.\s/.test(t)){fp();html+=`<div class="b-li">${md(t)}</div>`;continue;}
+    if(isC&&t.includes('Is this the asset')){
+      fp();
+      html+=`<div style="margin:8px 0;color:var(--text);font-size:13px">${md(t)}</div>`;
+      html+=`<div class="cc-btns"><button class="c-yes" onclick="cYes()">✅ Yes, that's correct</button><button class="c-no" onclick="cNo()">❌ No, different asset</button></div>`;
+      continue;
+    }
+    if(!inP){html+='<p>';inP=true;}else html+=' ';
+    html+=md(t);
+  }
+  fp();
+  html=patchBadges(patchPkr(html));
+  if(isC)html=`<div class="ccard"><div class="cc-lbl">🔎 Confirm Asset</div>${html}</div>`;
+  return html;
+}
+
+function cYes(){document.querySelectorAll('.c-yes,.c-no').forEach(b=>b.disabled=true);sq('Yes');}
+function cNo() {document.querySelectorAll('.c-yes,.c-no').forEach(b=>b.disabled=true);sq('No');}
+
+function showTyping(){
+  const w=document.getElementById('msgs');hideTyping();
+  const row=document.createElement('div');row.className='msg ai';row.id='typing';
+  const av=document.createElement('div');av.className='av';av.textContent='🤖';
+  const bub=document.createElement('div');bub.className='bub';
+  bub.innerHTML='<div class="tdots"><div class="td"></div><div class="td"></div><div class="td"></div></div>';
+  row.appendChild(av);row.appendChild(bub);w.appendChild(row);
+  scrollBot();
+}
+function hideTyping(){document.getElementById('typing')?.remove();}
+
+function nowTs(){return new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true});}
+
+async function doSend(){
+  if(busy)return;
+  const el=document.getElementById('inp');
+  const txt=el.value.trim();if(!txt)return;
+  if(!curId)newChat(false);
+  el.value='';el.style.height='auto';
+  const ts=nowTs();const c=cur();
+  c.msgs.push({r:'user',t:txt,ts});
+  if(c.title==='New Chat')c.title=txt.slice(0,40)+(txt.length>40?'…':'');
+  save();addBub('user',txt,ts);renderHist();
+  busy=true;document.getElementById('sbtn').disabled=true;showTyping();
+  try{
+    const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:txt,history:apiHist(),session:curSess()})});
+    const data=await res.json();hideTyping();
+    const reply=data.reply||'⚠️ No response.';const rts=nowTs();
+    c.msgs.push({r:'ai',t:reply,ts:rts});
+    if(c.msgs.length>MAX_M)c.msgs=c.msgs.slice(-MAX_M);
+    if(data.session)c.sess=data.session;
+    save();addBub('ai',reply,rts);renderHist();
+  }catch(e){hideTyping();addBub('ai','⚠️ Connection error. Is the server running?',nowTs());}
+  busy=false;document.getElementById('sbtn').disabled=false;
+  document.getElementById('inp').focus();
+}
+
+function sq(txt){document.getElementById('inp').value=txt;doSend();closeSb();}
+function chkAsset(){const id=document.getElementById('ain').value.trim();if(id){document.getElementById('ain').value='';sq(`Is asset ${id} available? Show recommended price and vendor info.`);}}
+function hKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doSend();}}
+function grow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,110)+'px';}
+function toggleSb(){document.getElementById('sb').classList.toggle('on');document.getElementById('ov').classList.toggle('on');}
+function closeSb(){document.getElementById('sb').classList.remove('on');document.getElementById('ov').classList.remove('on');}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2600);}
+
+async function loadMeta(){
+  try{const d=await(await fetch('/api/meta')).json();
+    document.getElementById('pA').innerHTML=`Assets: <b>${d.asset_count}</b>`;
+    document.getElementById('pC').innerHTML=`Cities: <b>${d.city_count}</b>`;
+    document.getElementById('pCl').innerHTML=`Client: <b>${(d.clients||[]).join(', ')||'—'}</b>`;
+  }catch(e){}
+}
+
+load();
+if(chats.length){curId=chats[0].id;renderMsgs();}else{showWelcome();}
+renderHist();loadMeta();
+document.getElementById('inp').focus();
+</script>
+</body>
+</html>
